@@ -1,0 +1,32 @@
+# MySQL for the e-Attendance app.
+#
+#   docker compose up -d
+#   export DATABASE_URL="mysql+pymysql://attendance:attendance@127.0.0.1:3306/attendance"
+#   flask --app wsgi run --debug
+#
+# Leaving DATABASE_URL unset keeps the zero-setup SQLite fallback, so this
+# file is entirely optional.
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: e-attendance-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: attendance
+      MYSQL_USER: attendance
+      MYSQL_PASSWORD: attendance
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      # App can wait for `service_healthy` before connecting.
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  mysql_data:

@@ -32,3 +32,6 @@ htmlcov/
 .idea/
 .vscode/
 .DS_Store
+
+# Local tool config (machine-specific)
+.claude/settings.local.json
