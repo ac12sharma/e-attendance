@@ -18,6 +18,7 @@ UNIQUE constraint on ``attendance_events``); this module only handles the
 from __future__ import annotations
 
 import io
+import secrets
 
 import qrcode
 import qrcode.image.svg
@@ -41,8 +42,13 @@ def _serializer(secret_key: str) -> URLSafeTimedSerializer:
 
 
 def make_qr_token(secret_key: str, session_id: int) -> str:
-    """Mint a fresh signed token that resolves to ``session_id``."""
-    return _serializer(secret_key).dumps({"sid": session_id})
+    """Mint a fresh signed token that resolves to ``session_id``.
+
+    A random ``nonce`` guarantees every mint is byte-for-byte unique (the
+    embedded timestamp only has 1-second resolution), so the displayed QR
+    visibly changes on each rotation.
+    """
+    return _serializer(secret_key).dumps({"sid": session_id, "nonce": secrets.token_urlsafe(8)})
 
 
 def read_qr_token(secret_key: str, token: str, max_age: int) -> int:
