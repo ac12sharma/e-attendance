@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>e-Attendance · Check in/out</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><span class="dot"></span><h1>e-Attendance</h1></div>
+  </header>
+
+  <main style="max-width:460px;">
+    <section class="card">
+      <h2>Check in / out</h2>
+
+      <!-- No / invalid token -->
+      <div id="noToken" class="hidden">
+        <div class="message err">No QR token found. Scan the code shown on the console screen.</div>
+      </div>
+
+      <!-- Attendee sign-in -->
+      <div id="signInBlock" class="hidden">
+        <p class="muted">Identify yourself once; we'll remember you on this device.</p>
+        <label for="name">Name</label>
+        <input id="name" placeholder="Your name" autocomplete="name" />
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+        <div style="margin-top:14px;"><button id="signInBtn">Continue</button></div>
+      </div>
+
+      <!-- Scan actions -->
+      <div id="actionBlock" class="hidden">
+        <p class="muted">Signed in as <strong id="whoami">—</strong>.</p>
+        <div class="scan-actions">
+          <button class="checkin" id="checkinBtn">Check in</button>
+          <button class="checkout" id="checkoutBtn">Check out</button>
+        </div>
+        <div style="margin-top:14px;"><button class="secondary" id="switchBtn">Not you? Switch</button></div>
+      </div>
+
+      <div id="scanMsg"></div>
+    </section>
+  </main>
+
+  <footer>e-Attendance demo</footer>
+
+  <script src="{{ url_for('static', filename='js/scan.js') }}"></script>
+</body>
+</html>

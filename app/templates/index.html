@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>e-Attendance · Console</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand"><span class="dot"></span><h1>e-Attendance Console</h1></div>
+    <div id="adminStatus" class="muted"></div>
+  </header>
+
+  <main>
+    <!-- Admin login (shown until authenticated) -->
+    <section id="loginCard" class="card hidden" style="max-width:420px;margin:0 auto;">
+      <h2>Admin sign in</h2>
+      <label for="adminPassword">Password</label>
+      <input id="adminPassword" type="password" placeholder="admin password" autocomplete="current-password" />
+      <div style="margin-top:14px;"><button id="loginBtn">Sign in</button></div>
+      <div id="loginMsg"></div>
+    </section>
+
+    <!-- Console (shown after authentication) -->
+    <div id="console" class="hidden">
+      <div class="grid">
+        <!-- Left: create / control session + QR -->
+        <section class="card">
+          <h2>Session</h2>
+
+          <div id="createBlock">
+            <label for="title">Title</label>
+            <input id="title" placeholder="e.g. CS101 Lecture" />
+            <label for="duration">Duration (minutes)</label>
+            <input id="duration" type="number" value="60" min="1" />
+            <div style="margin-top:14px;"><button id="createBtn">Start session</button></div>
+          </div>
+
+          <div id="activeBlock" class="hidden">
+            <div class="stat-row">
+              <div class="stat"><div class="n" id="sessTitle">—</div><div class="l">Title</div></div>
+              <div class="stat"><div class="n"><span id="sessStatus" class="pill open">open</span></div><div class="l">Status</div></div>
+            </div>
+            <div class="qr-stage">
+              <div class="qr-box" id="qrBox"><span class="muted">Loading QR…</span></div>
+              <div class="countdown" id="countdown"></div>
+              <a class="scan-link" id="scanLink" href="#" target="_blank" rel="noopener"></a>
+            </div>
+            <div class="row" style="margin-top:14px;">
+              <button class="danger" id="closeBtn">Close session</button>
+              <button class="secondary" id="newBtn">New session</button>
+            </div>
+          </div>
+          <div id="sessionMsg"></div>
+        </section>
+
+        <!-- Right: live roster -->
+        <section class="card">
+          <h2>Live attendance</h2>
+          <div class="stat-row">
+            <div class="stat"><div class="n" id="cPresent">0</div><div class="l">Present</div></div>
+            <div class="stat"><div class="n" id="cOut">0</div><div class="l">Checked out</div></div>
+            <div class="stat"><div class="n" id="cTotal">0</div><div class="l">Total</div></div>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>In</th><th>Out</th><th>Status</th></tr></thead>
+            <tbody id="rosterBody"><tr><td colspan="4" class="empty">No session yet.</td></tr></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Open the scan link on a phone, or visit <a href="/scan">/scan</a> after a session starts ·
+    <a href="#" id="logoutLink">Sign out</a>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/console.js') }}"></script>
+</body>
+</html>
