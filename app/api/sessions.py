@@ -7,6 +7,7 @@ from datetime import timedelta
 from flask import Blueprint, current_app, jsonify, request
 from sqlalchemy import select
 
+from app.api.auth import admin_required
 from app.api.errors import APIError
 from app.extensions import db
 from app.models import Session, User, _utcnow
@@ -16,6 +17,7 @@ bp = Blueprint("sessions", __name__, url_prefix="/api/sessions")
 
 
 @bp.post("")
+@admin_required
 def create_session():
     """Open a new attendance session.
 
@@ -51,6 +53,7 @@ def create_session():
 
 
 @bp.get("")
+@admin_required
 def list_sessions():
     """List sessions, newest first."""
     sessions = db.session.scalars(select(Session).order_by(Session.created_at.desc())).all()
@@ -65,6 +68,7 @@ def get_session(session_id: int):
 
 
 @bp.get("/<int:session_id>/qr")
+@admin_required
 def get_session_qr(session_id: int):
     """Mint a fresh, short-lived QR for the session.
 
@@ -93,6 +97,7 @@ def get_session_qr(session_id: int):
 
 
 @bp.post("/<int:session_id>/close")
+@admin_required
 def close_session(session_id: int):
     """Close a session so no further scans are accepted."""
     session = _get_session_or_404(session_id)
