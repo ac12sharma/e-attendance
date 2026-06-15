@@ -39,10 +39,13 @@ def session_attendance(session_id: int):
             event.user_id,
             {"user": event.user.to_dict(), "check_in_at": None, "check_out_at": None},
         )
+        # Reuse the model's serializer so the timestamp is UTC-aware (it adds
+        # the +00:00 offset SQLite drops) and the browser converts it correctly.
+        timestamp = event.to_dict()["scanned_at"]
         if event.event_type is EventType.CHECK_IN:
-            row["check_in_at"] = event.scanned_at.isoformat()
+            row["check_in_at"] = timestamp
         else:
-            row["check_out_at"] = event.scanned_at.isoformat()
+            row["check_out_at"] = timestamp
 
     for row in roster.values():
         row["status"] = "checked_out" if row["check_out_at"] else "checked_in"
