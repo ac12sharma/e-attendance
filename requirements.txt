@@ -1,0 +1,16 @@
+# --- Web framework ---
+Flask>=3.0,<4.0
+
+# --- ORM / database ---
+Flask-SQLAlchemy>=3.1,<4.0
+SQLAlchemy>=2.0,<2.1
+PyMySQL>=1.1,<2.0          # pure-Python MySQL driver (no system libs needed)
+
+# --- QR codes ---
+qrcode>=7.4,<9.0          # SVG output, no Pillow dependency required
+
+# --- Config ---
+python-dotenv>=1.0,<2.0
+
+# --- Tests ---
+pytest>=8.0,<9.0
